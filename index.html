@@ -1,0 +1,279 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Live weather and air quality dashboard for selected Mindanao locations.">
+
+  <title>Nuvia  Mindanao Weather</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+
+<body>
+<div class="app-shell">
+
+  <!-- SIDEBAR -->
+  <aside class="sidebar">
+
+    <a class="brand" href="#overview">
+      <span class="brand-mark">ⁿ</span> nuvia<span class="brand-dot">.</span>
+    </a>
+
+    <p class="brand-caption">MINDANAO SKY WATCH</p>
+
+    <p class="side-label">EXPLORE</p>
+
+    <nav class="side-nav" aria-label="Main navigation">
+      <a class="nav-link active" href="#overview"><span>▦</span> Overview</a>
+      <a class="nav-link" href="#weather"><span>☼</span> Weather</a>
+      <a class="nav-link" href="#air-quality"><span>◉</span> Air Quality</a>
+    </nav>
+
+    <div class="sidebar-bottom">
+      <span class="live-dot"></span>
+      <div>
+        <strong>Live data</strong>
+        <small>Open-Meteo APIs</small>
+      </div>
+    </div>
+
+  </aside>
+
+  <!-- MAIN CONTENT -->
+  <main class="main-content" id="overview">
+
+    <!-- HEADER -->
+    <header class="topline">
+
+      <div>
+        <p class="eyebrow">A CLEARER VIEW OF THE SKIES</p>
+        <h1>Mindanao weather</h1>
+        <p class="subheading">
+          Local conditions, forecasts, and air quality — all in one place.
+        </p>
+      </div>
+
+      <div class="top-actions">
+
+        <label class="sr-only" for="locationSelect">
+          Choose a Mindanao location
+        </label>
+
+        <select id="locationSelect" aria-label="Choose a Mindanao location">
+
+          <optgroup label="Zamboanga Peninsula">
+            <option value="ipil">Ipil, Zamboanga Sibugay</option>
+            <option value="zamboanga">Zamboanga City</option>
+            <option value="pagadian">Pagadian City</option>
+            <option value="dipolog">Dipolog City</option>
+            <option value="dapitan">Dapitan City</option>
+            <option value="isabela">Isabela City</option>
+          </optgroup>
+
+          <optgroup label="Northern Mindanao">
+            <option value="cdo">Cagayan de Oro City</option>
+            <option value="iligan">Iligan City</option>
+            <option value="gingoog">Gingoog City</option>
+          </optgroup>
+
+          <optgroup label="BARMM">
+            <option value="marawi">Marawi City</option>
+            <option value="cotabato">Cotabato City</option>
+          </optgroup>
+
+          <optgroup label="Davao Region">
+            <option value="davao">Davao City</option>
+            <option value="tagum">Tagum City</option>
+            <option value="mati">Mati City</option>
+            <option value="gensan">General Santos City</option>
+          </optgroup>
+
+          <optgroup label="Caraga">
+            <option value="butuan">Butuan City</option>
+            <option value="surigao">Surigao City</option>
+            <option value="tandag">Tandag City</option>
+          </optgroup>
+
+          <optgroup label="Bukidnon">
+            <option value="malaybalay">Malaybalay City</option>
+            <option value="valencia">Valencia City</option>
+          </optgroup>
+
+        </select>
+
+        <button class="refresh-btn" id="refreshButton"
+          type="button" aria-label="Refresh live data"
+          title="Refresh live data">↻</button>
+
+      </div>
+    </header>
+
+    <!-- CURRENT CONDITIONS -->
+    <section class="overview-grid" aria-label="Current conditions">
+
+      <article class="panel current-panel">
+
+        <div class="panel-heading">
+          <span>CURRENT CONDITIONS</span>
+          <span class="live-label"><i></i> LIVE</span>
+        </div>
+
+        <div class="current-main">
+
+          <div class="temperature-block">
+            <div class="weather-icon" id="weatherIcon">☁️</div>
+            <div class="temperature" id="currentTemp">--°</div>
+            <div class="condition" id="weatherDescription">Loading conditions...</div>
+          </div>
+
+          <div class="weather-stats">
+            <div><span>Feels like</span><strong id="feelsLike">--°C</strong></div>
+            <div><span>Humidity</span><strong id="currentHumidity">--%</strong></div>
+            <div><span>Wind speed</span><strong id="windSpeed">-- km/h</strong></div>
+          </div>
+
+        </div>
+
+        <div class="panel-footer">
+          <span>✦</span>
+          <strong id="currentLocationName">Ipil, Zamboanga Sibugay</strong>
+          <span id="currentTime">Updating local time…</span>
+        </div>
+
+      </article>
+
+      <!-- AIR QUALITY SUMMARY -->
+      <article class="panel aqi-panel" id="air-quality">
+
+        <div class="panel-heading">
+          <span>AIR QUALITY INDEX</span>
+          <span class="aqi-symbol">◉</span>
+        </div>
+
+        <div class="aqi-reading">
+          <strong id="aqiValue">--</strong>
+          <span id="aqiCategory">Loading</span>
+        </div>
+
+        <p class="aqi-caption">US AQI · Current estimate</p>
+
+        <div class="aqi-track">
+          <span id="aqiBar"></span>
+        </div>
+
+        <div class="pollutants">
+          <div><span>PM2.5</span><strong id="pm25Value">-- µg/m³</strong></div>
+          <div><span>PM10</span><strong id="pm10Value">-- µg/m³</strong></div>
+        </div>
+
+        <p class="data-note">
+          Air quality values are model estimates, not local sensor readings.
+        </p>
+
+      </article>
+    </section>
+
+    <!-- WEATHER ANALYTICS -->
+    <section class="analytics" id="weather">
+
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow">WEATHER ANALYTICS</p>
+          <h2>Understand the forecast</h2>
+        </div>
+
+        <span class="updated" id="updatedAt">Waiting for live data</span>
+      </div>
+
+      <!-- FORECAST STATUS - NO DROPDOWN -->
+      <div class="filter-row">
+        <p class="status" id="status" role="status" aria-live="polite">
+          Connecting to Open-Meteo…
+        </p>
+      </div>
+
+      <!-- WEATHER CHARTS -->
+      <div class="charts-grid">
+
+        <article class="panel chart-panel chart-wide rainfall-feature">
+          <div class="chart-title">
+            <h3>Rainfall outlook</h3>
+            <span>Daily precipitation · mm · next 7 days</span>
+          </div>
+
+          <div class="chart-container">
+            <canvas id="rainfallChart" role="img"
+              aria-label="Daily rainfall forecast bar chart"></canvas>
+          </div>
+        </article>
+
+        <article class="panel chart-panel">
+          <div class="chart-title">
+            <h3>Temperature through the day</h3>
+            <span>Hourly temperature · °C</span>
+          </div>
+
+          <div class="chart-container">
+            <canvas id="temperatureChart" role="img"
+              aria-label="Hourly temperature forecast chart"></canvas>
+          </div>
+        </article>
+
+        <article class="panel chart-panel">
+          <div class="chart-title">
+            <h3>Humidity levels</h3>
+            <span>Hourly relative humidity · %</span>
+          </div>
+
+          <div class="chart-container">
+            <canvas id="humidityChart" role="img"
+              aria-label="Hourly humidity forecast chart"></canvas>
+          </div>
+        </article>
+
+      </div>
+    </section>
+
+    <!-- AIR QUALITY ANALYTICS -->
+    <section class="analytics air-analytics">
+
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow">AIR QUALITY REPORT</p>
+          <h2>Know the Air Around You</h2>
+        </div>
+      </div>
+
+      <article class="panel chart-panel chart-wide">
+
+        <div class="chart-title">
+          <h3>Air Quality Trends</h3>
+          <span>US AQI and particulate matter · Next 24 hours</span>
+        </div>
+
+        <div class="chart-container">
+          <canvas id="airQualityChart" role="img"
+            aria-label="Air quality index and PM2.5 chart"></canvas>
+        </div>
+
+      </article>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="footer">
+      <span>NUVIA · MINDANAO WEATHER & AIR QUALITY</span>
+      <span>Data: Open-Meteo Weather Forecast API & Air Quality API</span>
+    </footer>
+
+  </main>
+</div>
+</body>
+</html>

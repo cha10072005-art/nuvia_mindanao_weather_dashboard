@@ -1,0 +1,98 @@
+/* Nuvia — refreshed white and soft-lavender dashboard */
+:root {
+  color-scheme: light;
+  --page: #fbfaff;
+  --sidebar: #ffffff;
+  --panel: #ffffff;
+  --border: #eee8f8;
+  --text: #30263f;
+  --muted: #81758f;
+  --muted-2: #a39ab0;
+  --purple: #c8b1ed;
+  --purple-dark: #8d6bc0;
+  --purple-pale: #f2ebfc;
+  --green: #32b889;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+body { min-height: 100vh; background: #fbfaff; color: var(--text); font-family: "Manrope", sans-serif; line-height: 1.6; }
+button, select { font: inherit; }
+.app-shell { min-height: 100vh; }
+.sidebar { position: fixed; inset: 0 auto 0 0; width: 238px; padding: 30px 21px 22px; display: flex; flex-direction: column; background: #fff; border-right: 1px solid var(--border); z-index: 5; }
+.brand { display: flex; align-items: center; color: var(--text); text-decoration: none; font-size: 29px; font-weight: 800; letter-spacing: -1.2px; }
+.brand-mark { display: inline-grid; place-items: center; width: 35px; height: 35px; margin-right: 9px; border-radius: 12px; color: #fff; background: linear-gradient(145deg,#cbb5ef,#9879ca); font-size: 22px; }
+.brand-dot { color: var(--purple-dark); }
+.brand-caption { margin: 4px 0 0 45px; color: #a194b6; font-size: 8px; font-weight: 800; letter-spacing: 1.6px; }
+.side-label, .eyebrow, .panel-heading { color: #9a85ba; font-size: 10px; font-weight: 800; letter-spacing: 1.7px; }
+.side-label { margin: 66px 0 14px 3px; }
+.side-nav { display: grid; gap: 8px; }
+.nav-link { display: flex; align-items: center; gap: 12px; padding: 13px 14px; border-radius: 12px; color: #81758f; text-decoration: none; font-size: 13px; font-weight: 650; transition: .2s; }
+.nav-link span { display: inline-grid; place-items: center; width: 22px; height: 22px; border-radius: 7px; color: var(--purple-dark); background: #f8f4fd; font-size: 15px; }
+.nav-link:hover, .nav-link.active { color: #72549f; background: #f1eafd; }
+.nav-link.active span { color: #fff; background: #a98bd7; }
+.sidebar-bottom { display: flex; align-items: center; gap: 11px; margin-top: auto; padding: 14px; border: 1px solid var(--border); border-radius: 14px; background: #fbf8ff; }
+.sidebar-bottom strong, .sidebar-bottom small { display: block; }
+.sidebar-bottom strong { font-size: 12px; }
+.sidebar-bottom small { color: var(--muted); font-size: 10px; }
+.live-dot, .live-label i { width: 7px; height: 7px; border-radius: 50%; background: var(--green); box-shadow: 0 0 9px #32b88955; }
+.main-content { max-width: 1540px; margin-left: 238px; padding: 42px clamp(25px,4vw,62px) 25px; }
+.topline, .section-heading { display: flex; align-items: center; justify-content: space-between; gap: 22px; }
+.eyebrow { margin-bottom: 8px; }
+h1 { font-size: clamp(29px,3vw,38px); line-height: 1.2; letter-spacing: -1.1px; font-weight: 800; }
+.subheading { margin-top: 8px; color: var(--muted); font-size: 12px; }
+.top-actions { display: flex; align-items: center; gap: 10px; }
+select { padding: 12px 15px; border: 1px solid #e7def4; border-radius: 11px; outline: none; color: #594773; background: #fff; box-shadow: 0 4px 14px #755b9910; cursor: pointer; font-size: 12px; }
+select:focus { border-color: var(--purple); box-shadow: 0 0 0 3px #c8b1ed35; }
+.top-actions select { min-width: 245px; max-width: 300px; }
+.refresh-btn { width: 46px; height: 46px; border: 1px solid #e7def4; border-radius: 12px; color: var(--purple-dark); background: #fff; box-shadow: 0 4px 14px #755b9910; cursor: pointer; font-size: 24px; transition: .2s; }
+.refresh-btn:hover { background: var(--purple-pale); transform: rotate(25deg); }
+.refresh-btn.is-loading { animation: spin 1s linear infinite; }
+@keyframes spin { to { transform: rotate(360deg); } }
+.overview-grid { display: grid; grid-template-columns: 1.35fr .9fr; gap: 18px; margin-top: 34px; }
+.panel { min-width: 0; border: 1px solid var(--border); border-radius: 19px; background: #fff; box-shadow: 0 9px 30px #6d55900b; }
+.current-panel, .aqi-panel { min-height: 280px; padding: 24px 25px; }
+.current-panel { background: linear-gradient(135deg,#fff 55%,#fcf9ff); }
+.panel-heading { display: flex; align-items: center; justify-content: space-between; }
+.live-label { color: var(--green); font-size: 10px; letter-spacing: .5px; }
+.live-label i { display: inline-block; margin-right: 5px; }
+.current-main { display: flex; align-items: center; justify-content: space-between; gap: 20px; padding: 24px 0 25px; }
+.weather-icon { font-size: 37px; line-height: 1.2; }
+.temperature { color: #49375f; font-size: clamp(48px,5vw,61px); font-weight: 800; line-height: 1.12; letter-spacing: -3px; }
+.condition { margin-top: 7px; color: var(--muted); font-size: 12px; }
+.weather-stats { display: flex; gap: clamp(14px,2.5vw,34px); padding-top: 40px; }
+.weather-stats div, .pollutants div { display: grid; gap: 8px; }
+.weather-stats span, .pollutants span { color: var(--muted); font-size: 10px; }
+.weather-stats strong, .pollutants strong { color: #514362; font-size: 13px; white-space: nowrap; }
+.panel-footer { display: flex; align-items: center; gap: 9px; padding-top: 14px; border-top: 1px solid #f0eaf7; color: var(--muted); font-size: 11px; }
+.panel-footer span:first-child, .aqi-symbol { color: var(--purple-dark); }
+.panel-footer strong { color: #514362; }
+.aqi-reading { display: flex; align-items: center; gap: 15px; margin-top: 23px; }
+.aqi-reading strong { color: #49375f; font-size: 50px; line-height: 1.1; letter-spacing: -2px; }
+.aqi-reading span { color: var(--green); font-size: 15px; font-weight: 800; }
+.aqi-caption { margin-top: 2px; color: var(--muted); font-size: 10px; }
+.aqi-track { height: 7px; margin: 21px 0 17px; overflow: hidden; border-radius: 20px; background: linear-gradient(90deg,#55c99b,#d3d88b 35%,#e8b47e 65%,#d88b9b); }
+.aqi-track span { display: block; width: 0; height: 100%; border-right: 2px solid #7e65a7; background: #ffffff66; transition: width .4s; }
+.pollutants { display: flex; gap: 55px; }
+.data-note { margin-top: 13px; color: var(--muted-2); font-size: 9px; }
+.analytics { margin-top: 40px; }
+.section-heading { margin-bottom: 17px; }
+h2 { font-size: 21px; letter-spacing: -.5px; }
+.updated { color: #927bb3; font-size: 11px; }
+.filter-row { display: flex; align-items: center; flex-wrap: wrap; gap: 12px; margin-bottom: 17px; }
+.filter-row label { color: var(--muted); font-size: 11px; font-weight: 700; }
+.filter-row select { padding: 9px 12px; }
+.status { color: var(--muted-2); font-size: 10px; }
+.charts-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+.chart-panel { padding: 22px 23px 18px; }
+.chart-title h3 { margin-bottom: 4px; color: #493c5b; font-size: 14px; }
+.chart-title span { color: var(--muted-2); font-size: 10px; }
+.chart-container { position: relative; height: 255px; margin-top: 18px; }
+.chart-wide { grid-column: 1 / -1; }
+.rainfall-feature { background: linear-gradient(120deg,#fff,#fcf9ff); }
+.rainfall-feature .chart-container { height: 235px; }
+.air-analytics { margin-top: 38px; }
+.chart-wide:not(.rainfall-feature) .chart-container { height: 280px; }
+.footer { display: flex; justify-content: space-between; gap: 15px; margin-top: 29px; padding-top: 17px; border-top: 1px solid var(--border); color: #a297b1; font-size: 9px; letter-spacing: .3px; }
+.sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap; border: 0; }
+@media (max-width: 900px) { .sidebar { width: 205px; padding-inline: 16px; } .main-content { margin-left: 205px; padding-inline: 25px; } .overview-grid { grid-template-columns: 1fr; margin-top: 28px; } .topline { align-items: flex-start; flex-direction: column; } }
+@media (max-width: 650px) { .sidebar { position: static; width: 100%; height: auto; padding: 13px 16px; flex-direction: row; align-items: center; justify-content: space-between; border-right: 0; border-bottom: 1px solid var(--border); } .brand { font-size: 22px; } .brand-mark { width: 29px; height: 29px; font-size: 18px; } .brand-caption, .side-label, .sidebar-bottom { display: none; } .side-nav { display: flex; gap: 3px; } .nav-link { padding: 9px; font-size: 0; gap: 0; } .nav-link span { font-size: 17px; } .main-content { margin-left: 0; padding: 25px 16px 20px; } .topline, .section-heading { align-items: flex-start; } .top-actions { width: 100%; } .top-actions select { min-width: 0; width: 100%; max-width: none; } .current-main { align-items: flex-start; flex-direction: column; } .weather-stats { width: 100%; justify-content: space-between; padding-top: 3px; gap: 8px; } .weather-stats span { font-size: 9px; } .weather-stats strong { font-size: 11px; } .current-panel, .aqi-panel { min-height: 0; padding: 19px; } .charts-grid { grid-template-columns: 1fr; } .chart-wide { grid-column: auto; } .chart-container, .rainfall-feature .chart-container, .chart-wide:not(.rainfall-feature) .chart-container { height: 245px; } .footer { flex-direction: column; } }
